@@ -176,7 +176,8 @@ tr.stornovano td:not(:last-child) { text-decoration: line-through; color: var(--
 
 /* ---------- Admin ---------- */
 .date { width: auto; }
-.akce { display: flex; gap: 8px; }
+.akce { display: flex; gap: 8px; justify-content: flex-end; }
+.cena-pole { width: 140px; text-align: right; font-variant-numeric: tabular-nums; }
 .inline-form { margin-top: 12px; }
 .alert { padding: 12px 16px; border-radius: 12px; margin-bottom: 10px; font-weight: 600; }
 .alert-warn { background: var(--warn-soft); color: var(--warn); }

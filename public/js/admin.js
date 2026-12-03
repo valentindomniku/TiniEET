@@ -102,13 +102,13 @@ async function nactiSluzby() {
   const { sluzby } = await api('GET', `/api/pokladna?firma=${firma}`);
   $('sluzby').replaceChildren(...sluzby.map((s) => {
     const nazev = el('input', { value: s.nazev, maxlength: 100, 'aria-label': 'Název' });
-    const cena = el('input', { value: kcPole(s.cena), inputmode: 'decimal', 'aria-label': 'Cena' });
+    const cena = el('input', { value: kcPole(s.cena), inputmode: 'decimal', class: 'cena-pole', 'aria-label': 'Cena' });
     return el('tr', {},
       el('td', {}, nazev),
-      el('td', {}, cena),
-      el('td', { class: 'akce' },
+      el('td', { class: 'num' }, cena),
+      el('td', {}, el('div', { class: 'akce' }, // flex jen uvnitř buňky, buňka zůstává součástí tabulky
         el('button', { type: 'button', class: 'btn-small', text: 'Uložit', onclick: () => ulozSluzbu('PUT', `/api/admin/sluzby/${s.id}`, nazev.value, cena.value) }),
-        el('button', { type: 'button', class: 'btn-small', text: 'Smazat', onclick: () => smazSluzbu(s) })));
+        el('button', { type: 'button', class: 'btn-small', text: 'Smazat', onclick: () => smazSluzbu(s) }))));
   }));
 }
 
